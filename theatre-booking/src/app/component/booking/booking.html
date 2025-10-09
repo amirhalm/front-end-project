@@ -1,0 +1,74 @@
+
+
+<div class="booking-container" *ngIf="seats && seats.length > 0">
+  <h2>اختيار المقاعد للعرض رقم {{ showId }}</h2>
+
+  <p>سعر المقعد: {{ pricePerSeat }} جنيه</p>
+
+  <div class="seats-grid">
+    <div *ngFor="let seat of seats"
+         [class.booked]="seat.status === 'booked'"
+         [class.selected]="seat.selected"
+         (click)="toggleSeat(seat)">
+      {{ seat.seat_number }}
+      <span *ngIf="isAdmin" class="admin-actions">
+        <button (click)="deleteSeat(seat); $event.stopPropagation()">حذف</button>
+      </span>
+    </div>
+  </div>
+
+  <p>عدد المقاعد المختارة: {{ selectedSeats.length }}</p>
+  <p>الإجمالي: {{ selectedSeats.length * pricePerSeat }} جنيه</p>
+
+  <button *ngIf="!isAdmin" (click)="submitBooking()">احجز الآن</button>
+  <button *ngIf="isAdmin" (click)="addSeat()">إضافة مقعد</button>
+</div>
+
+<div *ngIf="!seats || seats.length === 0">
+  <p>لا توجد مقاعد متاحة حالياً.</p>
+</div>
+
+<style>
+.booking-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 50px);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.seats-grid div {
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  border: 1px solid #666;
+  cursor: pointer;
+  border-radius: 5px;
+  user-select: none;
+  position: relative;
+}
+
+.seats-grid div.booked {
+  background-color: #f44336;
+  cursor: not-allowed;
+  color: white;
+}
+
+.seats-grid div.selected {
+  background-color: #4caf50;
+  color: white;
+}
+
+.admin-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+</style>

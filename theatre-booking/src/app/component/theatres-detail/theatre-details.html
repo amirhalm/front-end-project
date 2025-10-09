@@ -1,0 +1,32 @@
+
+<div class="container" *ngIf="theatre">
+  <h2>تفاصيل المسرح</h2>
+
+  <div *ngIf="message" class="alert alert-info">{{ message }}</div>
+
+  <form (ngSubmit)="saveChanges()">
+    <div class="form-group">
+      <label>اسم المسرح</label>
+      <input type="text" [(ngModel)]="theatre.name" name="name" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>العنوان</label>
+      <input type="text" [(ngModel)]="theatre.location" name="location" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>السعة</label>
+      <input type="number" [(ngModel)]="theatre.total_seats" name="total_seats" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">حفظ التعديلات</button>
+  </form>
+
+  <hr>
+
+  <h3>العروض</h3>
+  <ul>
+    <li *ngFor="let show of shows">{{ show.title }} - {{ show.date }}</li>
+  </ul>
+</div>

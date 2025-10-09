@@ -1,0 +1,26 @@
+
+
+  <!-- هنا Angular هيعرض أي صفحة حسب المسار -->
+   <nav class="navbar navbar-expand-lg navbar-light bg-light p-3">
+  <a routerLink="/" class="navbar-brand">🎭 Theatre Booking</a>
+
+  <div class="ms-auto">
+    <!-- لو المستخدم مش داخل -->
+    <ng-container *ngIf="!isLoggedIn">
+      <a routerLink="/login" class="btn btn-outline-primary mx-2">تسجيل الدخول</a>
+      <a routerLink="/register" class="btn btn-outline-success">إنشاء حساب</a>
+    </ng-container>
+
+    <!-- لو المستخدم داخل -->
+    <ng-container *ngIf="isLoggedIn">
+      <button class="btn btn-danger" (click)="logout()">تسجيل الخروج</button>
+    </ng-container>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+ 
+
+
+

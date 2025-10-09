@@ -1,0 +1,12 @@
+
+<h2>theatres</h2>
+<ul>
+  <li *ngFor="let theatre of theatres">
+    <a [routerLink]="['/theatre-details', theatre.id]">{{ theatre.name }} - {{ theatre.location }}</a>
+       <button *ngIf="isAdmin" (click)="editTheatre(theatre)">تعديل</button>
+    <button *ngIf="isAdmin" (click)="deleteTheatre(theatre)">حذف</button>
+    <button *ngIf="isAdmin" class="btn btn-success" (click)="addTheatre()">➕ إضافة مسرح جديد</button>
+
+
+  </li>
+</ul>

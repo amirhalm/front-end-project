@@ -1,0 +1,16 @@
+
+<h2>الإضافات</h2>
+
+<ul>
+  <li *ngFor="let extra of extras">
+    {{ extra.name }} - {{ extra.price | currency:'EGP':'symbol' }}
+    
+    <input type="checkbox" (change)="toggleExtra(extra, $event.target.checked)" *ngIf="!isAdmin">
+    
+    <button *ngIf="isAdmin" (click)="editExtra(extra)">تعديل</button>
+    <button *ngIf="isAdmin" (click)="deleteExtra(extra)">حذف</button>
+  </li>
+</ul>
+<button *ngIf="isAdmin" class="btn btn-success" (click)="addExtra()">➕ إضافة إضافة جديدة</button>
+
+<button *ngIf="!isAdmin" (click)="submitExtras()">تأكيد الإضافات</button>
